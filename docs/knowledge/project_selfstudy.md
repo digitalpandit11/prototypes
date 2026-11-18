@@ -25,3 +25,12 @@ business rules live in `js/services/rules.js`.
 
 **Testing:** headless Chrome (`google-chrome --headless=new --screenshot … file://…index.html#/route`)
 works for screenshots and console errors.
+
+**Status (2026-11-17):** Stage 1 is complete and pushed (`8585b9d`). Next step is the client demo, then a scope freeze. `selfstudy/README.md` has the demo script for the 7 workflows, the business rules assumed for the demo, and the open questions.
+
+**Known small gaps:**
+- The booking page's step indicator scrolls sideways on a 400px screen.
+- The student seat grid doesn't highlight the student's own seat.
+- The dashboard's 11 months of synthetic history are only roughly scaled to the live data.
+
+**When changing the seed:** bump `version` in `seed.js` and the matching load check in `store.js`. Otherwise browsers keep showing the old localStorage data.
