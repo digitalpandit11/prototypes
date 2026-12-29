@@ -3,7 +3,7 @@
 const { spawn } = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path');
 const shots = process.argv[2];
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'edulead-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'crm-'));
 const chrome = spawn(process.env.CHROME || 'google-chrome', ['--headless=new', '--remote-debugging-pipe', '--user-data-dir=' + profile, '--window-size=1440,900', '--hide-scrollbars', 'about:blank'], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
 let seq = 0, buf = '', session;
 const waiting = new Map(), errors = [];
@@ -168,7 +168,7 @@ const fill = async (selector, value) => { await run(`(()=>{const el=document.que
   await run(`(()=>{const i=document.querySelector('#main [aria-label="Institute name"]');i.value='Demo Academy';i.dispatchEvent(new Event('change',{bubbles:true}))})()`); await sleep(400);
   check((await run(`document.getElementById('brand').innerText`)).includes('Demo Academy') || await run(`LMS.store.db.settings.instituteName`) === 'Demo Academy', 'settings saved');
   await visit('#/settings'); await click('Reset all demo data', 'main'); await click('Reset data');
-  check(await run(`LMS.store.db.leads.length===300 && LMS.store.db.settings.instituteName==='Apex JEE & NEET Academy'`), 'demo reset');
+  check(await run(`LMS.store.db.leads.length===300 && LMS.store.db.settings.instituteName==='Sir Einstein Academy'`), 'demo reset');
   /* print layout */
   await visit('#/admissions/' + await run(`LMS.store.db.admissions.find(a=>a.status==='Confirmed').id`));
   if (shots) fs.writeFileSync(path.join(shots, 'summary.pdf'), Buffer.from((await send('Page.printToPDF', { printBackground: true })).data, 'base64'));

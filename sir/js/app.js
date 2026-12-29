@@ -76,7 +76,7 @@
       const label = (NAV.find(n => n[0] === this.section) || [, this.section === 'settings' ? 'Settings' : 'Home'])[1];
       const rest = this.path.split('/').slice(2).filter(Boolean).map(p => (p === 'new' ? 'New' : p));
       document.getElementById('crumbs').innerHTML = `<a class="hover:text-indigo-600" href="#/dashboard">Home</a> <span class="text-slate-300">/</span> <a class="${rest.length ? 'hover:text-indigo-600' : 'font-semibold text-slate-800'}" href="#/${this.section}">${E(label)}</a>${rest.map(r => ` <span class="text-slate-300">/</span> <span class="font-semibold text-slate-800">${E(r)}</span>`).join('')}`;
-      document.title = `${label} · EduLead`;
+      document.title = `${label} · CRM`;
     },
 
     nav() {
@@ -86,7 +86,7 @@
       document.getElementById('navfoot').innerHTML = item(['settings', 'Settings', 'settings'])
         + `<button class="nav w-full" data-collapse title="Collapse sidebar">${I(S.prefs.sidebar ? 'panel-left-close' : 'panel-left-open', 'w-5 h-5')}<span class="nav-label">Collapse sidebar</span></button>`;
       document.querySelector('[data-collapse]').onclick = () => { S.prefs.sidebar = !S.prefs.sidebar; S.savePrefs(); this.layout(); this.nav(); };
-      document.getElementById('brand').innerHTML = `<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-white">${I('graduation-cap', 'w-5 h-5')}</span><span class="nav-label leading-tight"><b class="block">EduLead</b><span class="text-xs text-slate-500">${E(S.db.settings.instituteName)}</span></span>`;
+      document.getElementById('brand').innerHTML = `<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-white">${I('graduation-cap', 'w-5 h-5')}</span><span class="nav-label leading-tight"><b class="block">CRM</b><span class="text-xs text-slate-500">${E(S.db.settings.instituteName)}</span></span>`;
     },
 
     layout() { document.body.classList.toggle('collapsed', !S.prefs.sidebar); },

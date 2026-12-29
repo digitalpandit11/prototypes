@@ -1,6 +1,6 @@
 ---
-name: project-edulead
-description: EduLead lead-management prototype in sir/ — Alpine.js + Tailwind (vendored, no build), structure and state
+name: project-crm
+description: CRM lead-management prototype in sir/ — Alpine.js + Tailwind (vendored, no build), structure and state
 ---
 
 **What:** Clickable admissions CRM for a fictional coaching institute, in `sir/`. Meant to settle
@@ -10,7 +10,7 @@ requirements before a Laravel rebuild. Feature list, demo script and gap list: `
 Opens from `file://`, so classic scripts (no ES modules) and hash routing. It uses a light
 indigo CRM look from its brief, not the repo's glassmorphic system.
 
-**State:** `localStorage` keys `edulead.db` (versioned by `LMS.SCHEMA_VERSION`) and `edulead.prefs`.
+**State:** `localStorage` keys `crm.db` (versioned by `LMS.SCHEMA_VERSION`) and `crm.prefs`.
 Only `js/data/store.js` touches them.
 
 **Where to change things:** rules in `js/services/actions.js`, metrics and filters in

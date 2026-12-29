@@ -1,8 +1,8 @@
 /* Repository layer: the ONLY file that touches localStorage. Swap load/save for REST calls later. */
 (function (root) {
   const LMS = (root.LMS = root.LMS || {});
-  const KEY = 'edulead.db';
-  const PREFS = 'edulead.prefs';
+  const KEY = 'crm.db';
+  const PREFS = 'crm.prefs';
   const read = k => { try { return JSON.parse(root.localStorage.getItem(k)); } catch (e) { return null; } };
 
   const store = {

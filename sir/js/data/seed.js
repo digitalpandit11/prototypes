@@ -68,7 +68,7 @@
       branches, sessions, courses, counsellors, campaigns,
       sources: LMS.SOURCES.map(x => ({ ...x })),
       customOutcomes: [], disabledOutcomes: [],
-      settings: { instituteName: 'Apex JEE & NEET Academy', minPayment: 10000, requireForm: true, requireDocs: true, confirmRoles: ['admin', 'manager'], autoAssign: true, maxOpenLeads: 60, initialFollowUpHours: 2 },
+      settings: { instituteName: 'Sir Einstein Academy', minPayment: 10000, requireForm: true, requireDocs: true, confirmRoles: ['admin', 'manager'], autoAssign: true, maxOpenLeads: 60, initialFollowUpHours: 2 },
       leads: [], activities: [], tasks: [], admissions: [], notifications: [],
       seq: { lead: 1000, act: 0, task: 0, adm: 0, pay: 0, admNo: 0, receipt: 0, note: 0 }, rr: {}
     };
@@ -104,7 +104,7 @@
       const touch = {
         source, campaignId: camp ? camp.id : '', touchedAt: U.iso(created),
         adGroup: digital && camp ? `${course.category} – ${branch.city}` : '', adName: digital && camp ? pick(['Video A', 'Carousel B', 'Text Ad 1', 'Static C']) : '',
-        landingPage: digital ? `https://apex-academy.example/${slug}` : '', utmSource: digital ? source.split(' ')[0].toLowerCase() : '', utmMedium: digital ? (/Ads/.test(source) ? 'cpc' : 'organic') : '',
+        landingPage: digital ? `https://sir-einstein-academy.example/${slug}` : '', utmSource: digital ? source.split(' ')[0].toLowerCase() : '', utmMedium: digital ? (/Ads/.test(source) ? 'cpc' : 'organic') : '',
         utmCampaign: digital ? slug : '', utmContent: digital && camp ? 'creative-' + int(1, 4) : '', utmTerm: /Search/.test(source) ? course.category.toLowerCase() + ' coaching ' + branch.city.toLowerCase() : ''
       };
       const lead = {
@@ -199,7 +199,7 @@
       if (!confirmed && !cancelled) l.history.push({ status: 'Admission Initiated', at: a.initiatedAt, by: counsellorName });
       if (confirmed) {
         const when = past(new Date(initiated.getTime() + 3600000 * int(6, 72)));
-        a.admissionNo = 'APEX-ADM-' + String(++db.seq.admNo).padStart(4, '0');
+        a.admissionNo = 'SEA-ADM-' + String(++db.seq.admNo).padStart(4, '0');
         a.confirmedAt = U.iso(when); a.confirmedBy = 'Admin User';
         l.history.push({ status: 'Admission Confirmed', at: a.confirmedAt, by: 'Admin User' });
         act(l.id, 'Admission confirmed', `Admission ${a.admissionNo} confirmed`, when, 'Admin User');

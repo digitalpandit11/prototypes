@@ -1,7 +1,7 @@
-# EduLead – Admission Management System (prototype)
+# CRM – Admission Management System (prototype)
 
-Clickable lead-management CRM for a fictional coaching institute, **Apex JEE & NEET Academy**.
-Built to confirm requirements before a production build in Laravel. No backend, no database, all data is made up.
+Clickable lead-management CRM for **Sir Einstein Academy**.
+Built to confirm requirements before a production build in Laravel. No backend, no database; all lead and student data is made up.
 
 ## Run
 

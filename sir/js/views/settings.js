@@ -23,7 +23,7 @@
           <button class="btn justify-center py-3 text-red-600" @click="M.reset()">${I('rotate-ccw')}Reset all demo data</button>
         </div>`,
       institute: () => `<div class="max-w-xl space-y-4">
-        <div><label class="lbl">Institute name</label>${input(s.instituteName, "set('instituteName', $el.value.trim() || 'Apex JEE & NEET Academy')", 'text', 'Institute name')}</div>
+        <div><label class="lbl">Institute name</label>${input(s.instituteName, "set('instituteName', $el.value.trim() || 'Sir Einstein Academy')", 'text', 'Institute name')}</div>
         <fieldset><legend class="h2">Lead assignment</legend><label class="flex items-center gap-2 text-sm">${check(s.autoAssign, "set('autoAssign', $el.checked)", 'Auto assign')}Auto-assign new leads (round-robin by branch and course)</label>
           <div class="mt-2 grid gap-3 sm:grid-cols-2"><div><label class="lbl">Max open leads per counsellor</label>${input(s.maxOpenLeads, "set('maxOpenLeads', Math.max(1, +$el.value || 1))", 'number')}</div>
           <div><label class="lbl">Initial follow-up due after (hours)</label>${input(s.initialFollowUpHours, "set('initialFollowUpHours', Math.max(1, +$el.value || 1))", 'number')}</div></div></fieldset>

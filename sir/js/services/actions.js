@@ -323,7 +323,7 @@
     if (failed.length) return { error: 'Not met: ' + failed.join('; ') };
     const l = S.lead(a.leadId);
     a.status = 'Confirmed';
-    a.admissionNo = 'APEX-ADM-' + String(++S.db.seq.admNo).padStart(4, '0');
+    a.admissionNo = 'SEA-ADM-' + String(++S.db.seq.admNo).padStart(4, '0');
     a.confirmedAt = nowIso();
     a.confirmedBy = S.user().name;
     A.log(l.id, 'Admission confirmed', `Admission ${a.admissionNo} confirmed`);
@@ -359,7 +359,7 @@
       studentName: `${r(['Aarav', 'Ananya', 'Vedant', 'Isha', 'Soham', 'Tanvi'])} ${sur}`, studentMobile: mobile, studentEmail: `demo.${mobile.slice(-5)}@example.com`,
       parentName: `${r(['Sunil', 'Kavita', 'Mahesh', 'Smita'])} ${sur}`, parentMobile: '', currentClass: 'Class 11', board: 'CBSE', city: S.branch(branchId).city || 'Pune', state: 'Maharashtra',
       interestedCourseId: course.id, branchId, academicSessionId: p.sessionId || 's2', mode: 'Offline', source, campaignId: camp ? camp.id : '', priority: 'Unclassified', remarks: 'Simulated incoming enquiry (demo)',
-      attribution: { landingPage: `https://apex-academy.example/${slug}`, utmSource: source.split(' ')[0].toLowerCase(), utmMedium: /Ads/.test(source) ? 'cpc' : 'referral', utmCampaign: slug, adGroup: camp ? course.category : '', adName: camp ? 'Demo Ad' : '' }
+      attribution: { landingPage: `https://sir-einstein-academy.example/${slug}`, utmSource: source.split(' ')[0].toLowerCase(), utmMedium: /Ads/.test(source) ? 'cpc' : 'referral', utmCampaign: slug, adGroup: camp ? course.category : '', adName: camp ? 'Demo Ad' : '' }
     };
   };
 
