@@ -1,6 +1,6 @@
 # Prototypes
 
-A collection of standalone, frontend-only prototypes (cadmech-virtual-lab, radicals, vbtek,
+A collection of standalone, frontend-only prototypes (cadmech-virtual-lab, radicals, sir, vbtek,
 vendor-onboarding). Each lives in its own folder and opens directly in a browser.
 
 > ⚠️ **This repository is PUBLIC.** Never commit client names, real data, credentials or

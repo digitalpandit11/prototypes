@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduLead – Admission Management System</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif'>E</text></svg>">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <script src="vendor/tailwind.js"></script>
+  <style type="text/tailwindcss">
+    @theme { --font-sans: Inter, ui-sans-serif, system-ui, sans-serif; }
+    @layer base { [x-cloak] { display: none !important; } button { cursor: pointer; } button:disabled { cursor: not-allowed; } :focus-visible { @apply outline-2 outline-offset-1 outline-indigo-500; } }
+    @layer components {
+      .card { @apply rounded-xl border border-slate-200 bg-white shadow-xs; }
+      .btn { @apply inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50; }
+      .btn-primary { @apply border-indigo-600 bg-indigo-600 text-white hover:bg-indigo-700; }
+      .btn-success { @apply border-green-600 bg-green-600 text-white hover:bg-green-700; }
+      .icon-btn { @apply inline-flex items-center justify-center rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 disabled:opacity-40; }
+      .inp { @apply w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-800 focus:border-indigo-500; }
+      .lbl { @apply mb-1 block text-xs font-medium text-slate-600; }
+      .chk { @apply h-4 w-4 accent-indigo-600; }
+      .link { @apply text-indigo-600 hover:underline; }
+      .h1 { @apply text-xl font-semibold tracking-tight; }
+      .h2 { @apply mb-3 text-sm font-semibold; }
+      .sub { @apply text-sm text-slate-500; }
+      .page-head { @apply mb-4 flex flex-wrap items-center justify-between gap-3; }
+      .tbl { @apply w-full text-left text-sm; }
+      .tbl th { @apply border-b border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-500; }
+      .tbl td { @apply border-b border-slate-100 px-3 py-2.5 align-middle; }
+      .tbl tbody tr:hover { @apply bg-slate-50; }
+      .tbl-dense th, .tbl-dense td { @apply px-2; }
+      .tab { @apply whitespace-nowrap border-b-2 border-transparent px-3 py-2 text-sm font-medium text-slate-500 hover:text-slate-800; }
+      .tab-on { @apply border-indigo-600 text-indigo-700; }
+      .menu { @apply absolute z-30 max-h-80 overflow-y-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg; }
+      .menu-item { @apply flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm hover:bg-slate-50; }
+      .nav { @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100; }
+      .nav-on { @apply bg-indigo-50 text-indigo-700 hover:bg-indigo-50; }
+      .ev { @apply mb-0.5 block w-full truncate rounded border-l-4 bg-slate-50 px-1 py-0.5 text-left text-xs hover:bg-slate-100; }
+      .alert { @apply flex items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800 ring-1 ring-amber-200; }
+      .dot { @apply mr-1.5 inline-block h-2 w-2 rounded-full; }
+    }
+    #sidebar { @apply fixed inset-y-0 left-0 z-40 flex w-60 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform lg:translate-x-0; }
+    .menu-open #sidebar { @apply translate-x-0; }
+    .menu-open #scrim { @apply block lg:hidden; }
+    #content { @apply lg:pl-60; }
+    @media (min-width: 64rem) {
+      .collapsed #sidebar { width: 4.25rem; }
+      .collapsed #content { padding-left: 4.25rem; }
+      .collapsed .nav-label { display: none; }
+    }
+    @media print {
+      @page { margin: 12mm; }
+      #sidebar, #topbar, #toasts, #scenario, .no-print { display: none !important; }
+      #content { padding: 0 !important; }
+      body { background: white; }
+      #summary { border: 0; box-shadow: none; margin: 0; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800 antialiased">
+  <div id="loading" class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-100 text-sm text-slate-500">Loading EduLead…</div>
+  <noscript>This prototype needs JavaScript.</noscript>
+
+  <aside id="sidebar" aria-label="Main navigation">
+    <a id="brand" href="#/dashboard" class="flex items-center gap-2.5 border-b border-slate-200 p-3.5"></a>
+    <nav id="navlinks" class="flex-1 space-y-1 overflow-y-auto p-2"></nav>
+    <div id="navfoot" class="space-y-1 border-t border-slate-200 p-2"></div>
+  </aside>
+  <div id="scrim" class="fixed inset-0 z-30 hidden bg-slate-900/40"></div>
+
+  <div id="content">
+    <header id="topbar" class="sticky top-0 z-20 flex flex-wrap items-center gap-2 border-b border-slate-200 bg-white px-3 py-2 sm:px-5">
+      <button id="burger" class="icon-btn lg:hidden" aria-label="Open menu"></button>
+      <nav id="crumbs" class="mr-auto text-sm text-slate-500" aria-label="Breadcrumb"></nav>
+
+      <div class="relative order-last w-full md:order-none md:w-72" x-data="headerSearch" @click.outside="open = false">
+        <input type="search" class="inp" placeholder="Search student, parent, mobile, lead ID" aria-label="Global search" x-model="q" @input.debounce.150ms="find()" @focus="find()" @keydown.enter="all()" @keydown.escape="open = false">
+        <div class="menu left-0 w-full" x-show="open" x-cloak>
+          <template x-for="r in results" :key="r.id"><button class="menu-item !block" @click="pick(r.id)" x-html="r.html"></button></template>
+          <p class="px-3 py-2 text-sm text-slate-500" x-show="!results.length">No matches</p>
+          <button class="menu-item link" x-show="results.length" @click="all()">See all results</button>
+        </div>
+      </div>
+
+      <select id="branch" class="inp !w-auto" aria-label="Branch"></select>
+      <select id="session" class="inp !w-auto" aria-label="Academic session"></select>
+
+      <div class="relative" x-data="bell" @click.outside="open = false">
+        <button class="icon-btn relative" aria-label="Notifications" :aria-expanded="open" @click="toggle()"><span id="bellicon"></span><span id="unread" class="absolute -right-1 -top-1 rounded-full bg-red-600 px-1 text-[10px] font-semibold text-white" hidden></span></button>
+        <div class="menu right-0 !max-h-[26rem] w-80 max-w-[90vw]" x-show="open" x-cloak>
+          <div class="flex justify-between px-3 py-1.5 text-sm"><b>Notifications</b><button class="link" @click="markAll()">Mark all as read</button></div>
+          <template x-for="n in items" :key="n.id"><div class="flex items-start gap-2 border-t border-slate-100 px-3 py-2" :class="!n.read && 'bg-indigo-50/60'">
+            <button class="grow text-left text-sm" @click="visit(n.id)"><b class="block" x-text="n.type"></b><span x-text="n.text"></span><span class="block text-xs text-slate-500" x-text="n.when"></span></button>
+            <button class="text-xs text-indigo-600" x-show="!n.read" @click="mark(n.id)">Mark read</button></div></template>
+          <p class="px-3 py-4 text-center text-sm text-slate-500" x-show="!items.length">No notifications</p>
+        </div>
+      </div>
+
+      <div class="relative" x-data="profileMenu" @click.outside="open = false">
+        <button class="flex items-center gap-2 rounded-lg p-1 hover:bg-slate-100" :aria-expanded="open" @click="open = !open" aria-label="Profile and demo role">
+          <span id="avatar" class="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-100 text-xs font-semibold text-indigo-700"></span>
+          <span class="hidden text-left leading-tight xl:block"><span id="uname" class="block text-sm font-medium"></span><span id="urole" class="block text-xs text-slate-500"></span></span>
+        </button>
+        <div class="menu right-0 w-60" x-show="open" x-cloak>
+          <p class="px-3 py-1 text-xs font-semibold text-slate-500">Demo role switcher (simulated)</p>
+          <button class="menu-item" @click="role('admin')">Super Admin</button>
+          <button class="menu-item" @click="role('manager')">Branch Manager</button>
+          <button class="menu-item" @click="role('counsellor')">Admission Counsellor</button>
+          <button class="menu-item" @click="role('marketing')">Marketing Manager</button>
+          <div class="my-1 border-t border-slate-100"></div>
+          <button class="menu-item link" @click="open = false; LMS.Scenario.start()">Start demo scenario</button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="p-3 sm:p-5"></main>
+  </div>
+
+  <div id="scenario" class="no-print card fixed bottom-3 right-3 z-40 w-72 max-w-[calc(100vw-1.5rem)] shadow-xl" hidden></div>
+  <div id="toasts" class="pointer-events-none fixed right-3 top-16 z-[70] flex w-80 max-w-[90vw] flex-col gap-2" aria-live="polite"></div>
+
+  <script src="vendor/lucide.min.js"></script>
+  <script src="vendor/chart.umd.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/data/config.js"></script>
+  <script src="js/data/seed.js"></script>
+  <script src="js/data/store.js"></script>
+  <script src="js/services/query.js"></script>
+  <script src="js/services/actions.js"></script>
+  <script src="js/ui/ui.js"></script>
+  <script src="js/ui/forms.js"></script>
+  <script>LMS.views = {};</script>
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/leads.js"></script>
+  <script src="js/views/profile.js"></script>
+  <script src="js/views/calendar.js"></script>
+  <script src="js/views/admissions.js"></script>
+  <script src="js/views/reports.js"></script>
+  <script src="js/views/settings.js"></script>
+  <script src="js/ui/scenario.js"></script>
+  <script src="js/app.js"></script>
+  <script src="vendor/alpine.min.js" defer></script>
+  <script>
+    document.getElementById('burger').innerHTML = LMS.UI.icon('menu', 'w-5 h-5');
+    document.getElementById('bellicon').innerHTML = LMS.UI.icon('bell', 'w-5 h-5');
+    document.addEventListener('DOMContentLoaded', () => LMS.App.boot());
+  </script>
+</body>
+</html>
